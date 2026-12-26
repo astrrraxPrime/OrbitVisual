@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="750" viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid slice">
+  <filter id="fog" x="-35%" y="-40%" width="170%" height="180%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".0032 .0044" numOctaves="3" seed="11" result="cloud"/>
+    <feDisplacementMap in="SourceGraphic" in2="cloud" scale="440" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="12"/>
+  </filter>
+  <g filter="url(#fog)" stroke="#d6e0e0" fill="none" stroke-linecap="round">
+    <path d="M-50 30Q250 200 65 450T180 840M900 -60Q510 80 810 350T640 720" stroke-width="76" opacity=".23"/>
+    <path d="M-70 90Q250 190 135 430T330 850M1080 50Q590 160 840 310T830 770" stroke-width="29" opacity=".4"/>
+    <path d="M-40 810Q100 530 520 580T1100 420M200 -50Q290 200 620 110T1050 110" stroke-width="90" opacity=".19"/>
+    <path d="M220 -70Q400 340 -30 310M900 -60Q630 200 790 300T680 800" stroke-width="11" opacity=".35"/>
+  </g>
+</svg>

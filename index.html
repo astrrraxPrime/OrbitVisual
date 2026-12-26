@@ -3,139 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0b">
-  <meta name="description" content="OrbitVisual — клиент для Minecraft. Настрой внешний вид игры, выбери тему и собери свой образ.">
-  <title>OrbitVisual — Главная</title>
+  <meta name="theme-color" content="#090b0c">
+  <meta name="description" content="OrbitVisual 1.4 для Minecraft 26.3. Меняй небо, настраивай интерфейс и выбирай эффекты. Скачать бесплатно для Windows x64 и Arch Linux x86_64.">
+  <title>OrbitVisual — Твой стиль в Minecraft</title>
   <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/glow-cave.png" as="image">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/valley.png" as="image">
+  <script>try { if (localStorage.getItem('orbit-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+  <link rel="stylesheet" href="styles.css?v=glass1">
+  <link rel="stylesheet" href="clickgui.css?v=glass1">
   <script defer src="config.js"></script>
-  <script defer src="documents.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="documents.js?v=glass1"></script>
+  <script defer src="app.js?v=glass1"></script>
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="header-content">
-        <a class="header-brand-link" href="#overview" aria-label="OrbitVisual — Главная">
-          <img class="mark" src="assets/orbit.svg" alt="">
-          <span class="shimmer" data-text="OrbitVisual"><span class="brand-orbit">Orbit</span>Visual</span>
-        </a>
-        <nav class="header-nav" id="main-nav" aria-label="Главное меню" lang="en">
-          <a href="#advantages">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-            <span>Advantages</span>
-          </a>
-          <a href="#overview">
-            <svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M21 7.5h-4M21 16.5h-4"/></svg>
-            <span>Overview</span>
-          </a>
-          <a href="#privacy">
-            <svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"/></svg>
-            <span>Privacy Policy</span>
-          </a>
-        </nav>
-        <a class="download" href="https://github.com/astrrraxPrime/OrbitVisual/releases/download/v1.3/orbit-loader.exe" download="orbit-loader.exe"
-           title="OrbitVisual 1.3 для Windows x64 · 118 МБ" aria-label="Скачать OrbitVisual 1.3 для Windows x64">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-          Скачать
-        </a>
-        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Меню">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M2.5 10 11 2.9a1.6 1.6 0 0 1 2 0L21.5 10v9a2 2 0 0 1-2 2h-5v-6a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1v6h-5a2 2 0 0 1-2-2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 3v11m-4.5-4.5L12 14l4.5-4.5M4 13v5a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 2v10m-4-4 4 4 4-4M7 5H5L2 13h5l2 3h6l2-3h5l-3-8h-2"/><path d="M2 13h5l2 3h6l2-3h5v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" fill="currentColor"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24"><path d="M4.5 10V9a7.5 7.5 0 0 1 15 0v7a5 5 0 0 1-5 5H12"/><rect x="2" y="10" width="5.5" height="7.5" rx="2.5" fill="currentColor"/><rect x="16.5" y="10" width="5.5" height="7.5" rx="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 3.8q4-1.6 8 1.1v16q-4-2.7-8-1.1a1 1 0 0 1-1.4-1V5q0-.9 1.4-1.2Zm18 0q-4-1.6-8 1.1v16q4-2.7 8-1.1a1 1 0 0 0 1.4-1V5q0-.9-1.4-1.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-terms" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M10 3h4v3h-4zM9 11h6m-6 4h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25" fill="currentColor"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.5 4.5 6 6m12 12 1.5 1.5M4.5 19.5 6 18M18 6l1.5-1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M21.5 2.4c.9-.3 1.6.1 1.3 1.7L19 21c-.2 1.1-1 1.3-1.9.8l-6-4.6-2.9 2.9c-.3.3-.6.5-1 .5l.5-6.1 10-7.9c.4-.5-.1-.5-.6-.2L4.9 13.2.7 11.9c-1.1-.4-1.1-1.1.3-1.6Z"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8.2 4.1A17 17 0 0 0 4 5.5C1.5 9.3.8 13.1 1.1 16.8c1.6 1.3 3.5 2.2 5.5 2.8l1.2-2c-.9-.3-1.6-.7-2.2-1.1l.5-.4c3.9 1.8 8 1.8 11.8 0l.5.4c-.7.4-1.4.8-2.2 1.1l1.2 2c2-.6 3.9-1.5 5.5-2.8.3-3.7-.4-7.5-2.9-11.3a17 17 0 0 0-4.2-1.4L15 5.6a16 16 0 0 0-6 0zM10.3 12.5a1.9 2.2 0 1 1-3.8 0 1.9 2.2 0 0 1 3.8 0m7.2 0a1.9 2.2 0 1 1-3.8 0 1.9 2.2 0 0 1 3.8 0"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m1 4 9-1.25v8.5H1Zm10.5-1.5L23 1v10.25H11.5ZM1 12.75h9v8.5L1 20Zm10.5 0H23V23l-11.5-1.5Z"/></symbol>
+  </svg>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="bar-content">
+      <a class="brand" href="#overview" aria-label="OrbitVisual — Главная"><img class="mark" src="assets/orbit.svg" width="32" height="32" alt=""> <span>OrbitVisual</span></a>
+      <nav class="navigation" id="main-nav" aria-label="Главное меню">
+        <a href="#overview" aria-current="location"><svg class="icon i-house" aria-hidden="true"><use href="#i-house"/></svg>Главная</a>
+        <a class="nav-download" href="https://github.com/astrrraxPrime/OrbitVisual/releases/download/v1.4/orbit-loader.exe" download="orbit-loader.exe" title="OrbitVisual 1.4 для Windows x64 · 119 МиБ"><svg class="icon i-box" aria-hidden="true"><use href="#i-box"/></svg>Скачать</a>
+        <a href="#support"><svg class="icon i-support" aria-hidden="true"><use href="#i-support"/></svg>Поддержка</a>
+        <a href="#privacy"><svg class="icon i-book" aria-hidden="true"><use href="#i-book"/></svg>Политика</a>
+        <a href="#terms"><svg class="icon i-terms" aria-hidden="true"><use href="#i-terms"/></svg>Условия</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" aria-label="Включить светлую тему" title="Светлая тема"><svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <a class="top-telegram" data-contact="telegram" href="https://t.me/orbitvisualsf" target="_blank" rel="noopener noreferrer"><svg class="icon i-telegram" aria-hidden="true"><use href="#i-telegram"/></svg>Telegram</a>
+        <button class="menu-toggle" aria-controls="main-nav" aria-label="Меню" aria-expanded="false"><span>Главная</span><svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></button>
       </div>
-    </header>
-
-    <main id="home">
-      <section id="overview">
-        <div class="hero-content">
-          <img class="mark" src="assets/orbit.svg" alt="">
-          <h1 class="hero-title">Открой новые возможности</h1>
-          <p class="hero-description">OrbitVisual — твой главный инструмент для достижения вершин. Мы объединили эстетику минимализма с максимальной производительностью, чтобы ничто не отвлекало тебя от победы.</p>
-          <a href="#advantages" class="hero-scroll" aria-label="К преимуществам клиента">
-            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-          </a>
+    </div>
+  </header>
+  <main id="home">
+    <section id="overview" class="hero" aria-labelledby="main-title">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="fireflies" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1 id="main-title"><em>OrbitVisual</em><span>Твой стиль в Minecraft</span></h1>
+        <p>Меняй небо, настраивай интерфейс и&nbsp;подбирай аксессуары для&nbsp;персонажа прямо в&nbsp;игре.</p>
+        <div class="actions">
+          <a class="button primary download" href="https://github.com/astrrraxPrime/OrbitVisual/releases/download/v1.4/orbit-loader.exe" download="orbit-loader.exe" title="OrbitVisual 1.4 для Windows x64 · 119 МиБ">Скачать бесплатно <svg class="icon i-get" aria-hidden="true"><use href="#i-get"/></svg></a>
         </div>
-      </section>
-
-      <section id="advantages" class="advantages-section">
-        <div class="section-heading">
-          <p class="kicker">Почему мы?</p>
-          <h2 class="advantages-title">Преимущества клиента</h2>
-          <p>Всё, что нужно для уверенной игры — стабильность, скорость и поддержка, на которую можно положиться.</p>
-        </div>
-        <div class="advantages-grid">
-          <article class="advantage-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
-              Красивый визуал
-            </h3>
-            <p>Подбери палитру для интерфейса или создай свою тему из двух цветов. Градиент появится в меню, на прицеле и в игровых эффектах.</p>
-          </article>
-          <article class="advantage-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-              Быстрый запуск
-            </h3>
-            <p>Открой лаунчер, выбери профиль и запускай игру. Любимая тема останется с тобой и после перезапуска.</p>
-          </article>
-          <article class="advantage-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>
-              Свой образ
-            </h3>
-            <p>Выбирай из 225 моделей в гардеробе. Вращай персонажа мышью, примеряй аксессуары и сочетай предметы в 13 разных слотах.</p>
-          </article>
-          <article class="advantage-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg>
-              Частые обновления
-            </h3>
-            <p>В OrbitVisual 1.1 можно менять небо, подбирать цвета для частиц и настраивать анимации рук. Для неба доступны пять шейдеров и две панорамы. Попробуй изменить скорость движения облаков, подобрать оттенок и отрегулировать яркость прямо во время игры. Свою палитру можно сохранить в настройках темы.</p>
-          </article>
-          <article class="advantage-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM21 16v2a4 4 0 0 1-4 4h-5"/></svg>
-              Быстрая поддержка
-            </h3>
-            <p>Нужна помощь с запуском или настройкой клиента? Загляни в раздел поддержки внизу страницы. При обращении укажи версию Minecraft и опиши, на каком шаге возникла проблема. Так будет проще разобраться в ситуации.</p>
-          </article>
-        </div>
-      </section>
-    </main>
-    <div id="page" hidden></div>
-
-    <footer class="footer">
-      <div class="footer__inner">
-        <div class="signature">
-          <a href="#overview"><img class="mark" src="assets/orbit.svg" alt=""><span><span class="brand-orbit">Orbit</span>Visual</span></a>
-          <p>© OrbitVisual 2025-2026. Все права защищены.</p>
-          <div class="socials">
-            <a data-contact="discord" aria-label="Discord" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" d="M8.2 4.1A17 17 0 0 0 4 5.5C1.5 9.3.8 13.1 1.1 16.8c1.6 1.3 3.5 2.2 5.5 2.8l1.2-2c-.9-.3-1.6-.7-2.2-1.1l.5-.4c3.9 1.8 8 1.8 11.8 0l.5.4c-.7.4-1.4.8-2.2 1.1l1.2 2c2-.6 3.9-1.5 5.5-2.8.3-3.7-.4-7.5-2.9-11.3a17 17 0 0 0-4.2-1.4L15 5.6a16 16 0 0 0-6 0zM10.3 12.5a1.9 2.2 0 1 1-3.8 0 1.9 2.2 0 0 1 3.8 0m7.2 0a1.9 2.2 0 1 1-3.8 0 1.9 2.2 0 0 1 3.8 0"/></svg>
-            </a>
-            <a data-contact="telegram" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zM21.854 2.147l-10.94 10.939"/></svg>
-            </a>
+      </div>
+      <div id="clickgui" class="demo" aria-hidden="true" inert>
+        <div class="cg">
+          <div class="cg-side">
+            <div class="cg-brand"><img src="assets/orbit.svg" width="35" height="35" alt=""><b>OrbitVisual</b></div>
+            <div class="cg-tab"><i class="cg-i" style="--x:0;--y:0"></i><span>Combat</span></div>
+            <div class="cg-tab"><i class="cg-i" style="--x:1;--y:0"></i><span>Utilities</span></div>
+            <div class="cg-tab selected"><i class="cg-i" style="--x:2;--y:0"></i><span>Visuals</span></div>
+            <div class="cg-tab"><i class="cg-i" style="--x:3;--y:0"></i><span>Render</span></div>
+            <hr>
+            <div class="cg-tab"><i class="cg-i" style="--x:4;--y:0"></i><span>Themes</span></div>
+            <div class="cg-tab"><i class="cg-i" style="--x:5;--y:0"></i><span>Configs</span></div>
+            <div class="cg-tab"><i class="cg-i" style="--x:5;--y:1"></i><span>Events</span></div>
+            <div class="cg-tab"><i class="cg-i" style="--x:6;--y:0"></i><span>Other</span></div>
+            <hr>
+            <div class="cg-user"><i class="cg-skin"></i><span>OrbitPlayer</span><i class="cg-i" style="--x:6;--y:0"></i></div>
+          </div>
+          <div class="cg-pane">
+            <div class="cg-top"><b>Visuals</b><div class="cg-find"><i class="cg-i" style="--x:7;--y:0"></i><span>Поиск</span></div></div>
+            <div class="cg-list">
+              <div class="cg-card enabled" style="--n:0"><i class="cg-i" style="--x:3;--y:2"></i><span><b>Ambience</b><small>Небо, погода, время и туман</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card" style="--n:1"><i class="cg-i" style="--x:4;--y:2"></i><span><b>Rain</b><small>Настраивает дождь и брызги</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card" style="--n:2"><i class="cg-i" style="--x:0;--y:3"></i><span><b>WetWorld</b><small>Добавляет блики и лужи на блоках</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card enabled" style="--n:3"><i class="cg-i" style="--x:1;--y:3"></i><span><b>Snow</b><small>Покрывает блоки инеем</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card" style="--n:4"><i class="cg-i" style="--x:3;--y:3"></i><span><b>Jump Circle</b><small>При прыжке от ног расходится волна</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card enabled" style="--n:5"><i class="cg-i" style="--x:5;--y:3"></i><span><b>WorldParticles</b><small>Добавляет частицы вокруг игрока</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card enabled" style="--n:6"><i class="cg-i" style="--x:7;--y:3"></i><span><b>Beautiful</b><small>Добавляет объёмный свет и тени</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card" style="--n:7"><i class="cg-i" style="--x:0;--y:4"></i><span><b>WorldLyrics</b><small>Синхронизирует текст в мире со Spotify</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card enabled" style="--n:8"><i class="cg-i" style="--x:1;--y:4"></i><span><b>Trails</b><small>Оставляет звёздный след за игроком</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+              <div class="cg-card" style="--n:9"><i class="cg-i" style="--x:2;--y:4"></i><span><b>Cubes</b><small>Добавляет парящие светящиеся кубы</small></span><i class="cg-toggle"></i><i class="cg-i" style="--x:6;--y:1"></i></div>
+            </div>
           </div>
         </div>
-        <nav aria-label="Навигация в подвале">
-          <h3>Навигация</h3>
-          <a href="#overview">Главная</a>
-          <a href="#advantages">Преимущества</a>
-        </nav>
-        <nav aria-label="Документы">
-          <h3>Документы</h3>
-          <a href="#privacy">Политика конфиденциальности</a>
-          <a href="#terms">Пользовательское соглашение</a>
-        </nav>
-        <nav aria-label="Поддержка">
-          <h3>Поддержка</h3>
-          <a data-contact="discord" target="_blank" rel="noopener noreferrer">Discord</a>
-          <a data-contact="telegram" target="_blank" rel="noopener noreferrer">Telegram-канал</a>
-        </nav>
       </div>
-    </footer>
-  </div>
+    </section>
+    <section id="support" class="chapter" aria-labelledby="faq-title">
+      <div class="heading" data-no="01">
+        <h2 id="faq-title">Частые <em>вопросы</em></h2>
+        <p>Об установке, запуске и настройке OrbitVisual.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Как установить OrbitVisual на Windows?<svg class="icon i-add" aria-hidden="true"><use href="#i-add"/></svg></summary><p>Скачай <a href="https://github.com/astrrraxPrime/OrbitVisual/releases/download/v1.4/orbit-loader.exe" download="orbit-loader.exe" title="OrbitVisual 1.4 для Windows x64 · 119 МиБ">лоадер для Windows x64</a>, открой orbit-loader.exe и выбери профиль. На главной выбери OrbitVisual 1.4 и нажми «Играть». При первом запуске лоадер загрузит около 615 МБ ресурсов игры.</p></details>
+        <details><summary>Как установить OrbitVisual на Linux?<svg class="icon i-add" aria-hidden="true"><use href="#i-add"/></svg></summary><p>Скачай <a href="https://github.com/astrrraxPrime/OrbitVisual/releases/download/v1.4/orbitvisual-launcher-1.4.0-1-x86_64.pkg.tar.zst" download="orbitvisual-launcher-1.4.0-1-x86_64.pkg.tar.zst" title="OrbitVisual 1.4 для Arch Linux x86_64 · 120,5 МиБ">пакет для Arch Linux x86_64</a>. Пакет без подписи. Сверь SHA-256 с <a href="https://github.com/astrrraxPrime/OrbitVisual/releases/tag/v1.4" target="_blank" rel="noopener noreferrer">описанием релиза</a>. В папке с загруженным файлом выполни <code>sudo pacman -U ./orbitvisual-launcher-1.4.0-1-x86_64.pkg.tar.zst</code>Запусти OrbitVisual из меню приложений или командой <samp>orbitvisual</samp> от обычного пользователя. При первом запуске игры загрузится около 617 МБ ресурсов.</p></details>
+        <details><summary>Какая версия Minecraft нужна?<svg class="icon i-add" aria-hidden="true"><use href="#i-add"/></svg></summary><p>Обе сборки в лоадере, OrbitVisual 1.4 и Legacy 1.0, рассчитаны на Minecraft 26.3. Java 25 и Fabric API уже входят в комплект.</p></details>
+        <details><summary>Как открыть меню и сменить тему?<svg class="icon i-add" aria-hidden="true"><use href="#i-add"/></svg></summary><p>В игре нажми правый Shift. В разделе Themes выбери готовую палитру или создай свою. Чтобы изменить клавишу меню или его масштаб, нажми на шестерёнку рядом с ником.</p></details>
+        <details><summary>Почему Windows может показать предупреждение?<svg class="icon i-add" aria-hidden="true"><use href="#i-add"/></svg></summary><p>Лоадер подписан самоподписанным сертификатом OrbitVisual. Windows не доверяет ему по умолчанию. Сверь SHA-256 файла с контрольной суммой в <a href="https://github.com/astrrraxPrime/OrbitVisual/releases/tag/v1.4" target="_blank" rel="noopener noreferrer">описании релиза</a>. Если суммы не совпадают, не запускай файл.</p></details>
+        <details><summary>Что делать, если игра не запускается?<svg class="icon i-add" aria-hidden="true"><use href="#i-add"/></svg></summary><p>Нажми «Журнал» в лоадере и найди последнюю ошибку. Отправь в <a data-contact="discord" href="https://discord.gg/SHhMFzfYx" target="_blank" rel="noopener noreferrer">Discord</a> текст ошибки и версию сборки. Скрой ник, путь к личным папкам и данные учётной записи.</p></details>
+      </div>
+      <div class="support-links"><span>Остались вопросы?</span>
+        <a data-contact="discord" href="https://discord.gg/SHhMFzfYx" target="_blank" rel="noopener noreferrer"><svg class="icon i-discord" aria-hidden="true"><use href="#i-discord"/></svg> Discord</a>
+        <a data-contact="telegram" href="https://t.me/orbitvisualsf" target="_blank" rel="noopener noreferrer"><svg class="icon i-telegram" aria-hidden="true"><use href="#i-telegram"/></svg> Telegram</a>
+      </div>
+    </section>
+  </main>
+  <div id="page" hidden></div>
+  <footer class="footer">
+    <div class="foot-grid">
+      <div class="signature">
+        <a class="brand" href="#overview" aria-label="OrbitVisual — Главная"><img class="mark" src="assets/orbit.svg" width="32" height="32" alt=""> <span>OrbitVisual</span></a>
+        <p>Визуальный клиент для Minecraft 26.3</p>
+        <a class="system" href="https://github.com/astrrraxPrime/OrbitVisual/releases/download/v1.4/orbit-loader.exe" download="orbit-loader.exe" title="OrbitVisual 1.4 для Windows x64 · 119 МиБ"><svg class="icon i-windows" aria-hidden="true"><use href="#i-windows"/></svg> Windows x64 · 119 МиБ <svg class="icon i-get" aria-hidden="true"><use href="#i-get"/></svg></a>
+      </div>
+      <nav aria-label="Клиент">
+        <h3>Клиент</h3>
+        <a href="https://github.com/astrrraxPrime/OrbitVisual/releases/download/v1.4/orbit-loader.exe" download="orbit-loader.exe" title="OrbitVisual 1.4 для Windows x64 · 119 МиБ">Скачать для Windows</a>
+        <a href="https://github.com/astrrraxPrime/OrbitVisual/releases/download/v1.4/orbitvisual-launcher-1.4.0-1-x86_64.pkg.tar.zst" download="orbitvisual-launcher-1.4.0-1-x86_64.pkg.tar.zst" title="OrbitVisual 1.4 для Arch Linux x86_64 · 120,5 МиБ">Скачать для Linux</a>
+        <small>Arch Linux x86_64</small>
+      </nav>
+      <nav aria-label="Сообщество">
+        <h3>Сообщество</h3>
+        <a data-contact="discord" href="https://discord.gg/SHhMFzfYx" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a data-contact="telegram" href="https://t.me/orbitvisualsf" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#support">Поддержка</a>
+      </nav>
+      <nav aria-label="Информация">
+        <h3>Информация</h3>
+        <a href="#privacy">Конфиденциальность</a>
+        <a href="#terms">Условия использования</a>
+        <a href="https://github.com/astrrraxPrime/OrbitVisual/releases/tag/v1.4" target="_blank" rel="noopener noreferrer">Файлы релиза <svg class="icon i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+    <div class="baseline"><span>© OrbitVisual 2025–2026</span><span>Независимый проект, не связан с Mojang или Microsoft.</span></div>
+  </footer>
 </body>
 </html>
