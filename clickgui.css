@@ -1,7 +1,6 @@
 .demo {
-  position:relative; isolation:isolate; container-type:inline-size;
+  position:relative; container-type:inline-size;
   width:min(94vw,1030px); margin:54px auto 0;
-  filter:blur(clamp(2px,.23vw,3.5px));
   pointer-events:none; user-select:none; -webkit-user-select:none;
 }
 
@@ -14,10 +13,16 @@
   font:500 1.10375cqw/1.3 Inter,Arial,sans-serif; width:100%; height:44em;
   display:grid; grid-template-columns:19.3em 1fr;
   border-radius:2em; overflow:hidden;
-  background:linear-gradient(128deg,#2233449e,#101722ae 74%);
-  -webkit-backdrop-filter:blur(28px) saturate(135%); backdrop-filter:blur(28px) saturate(135%);
+  background:transparent;
+  -webkit-backdrop-filter:blur(18px) saturate(125%); backdrop-filter:blur(18px) saturate(125%);
 }
-[data-theme=light] .cg {background:linear-gradient(120deg,#1b2633dc,#0d131fd5)}
+[data-theme=light] .cg {
+  -webkit-backdrop-filter:blur(18px) saturate(125%) brightness(40%);
+  backdrop-filter:blur(18px) saturate(125%) brightness(40%);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  [data-theme=light] .cg {background:#0d131fa8}
+}
 .cg-i {
   display:block;position:relative;flex:none;width:1.65em;height:1.65em;overflow:hidden;
 }
@@ -26,7 +31,7 @@
   background:url(assets/click-outline.png) calc(var(--x)*100%/7) calc(var(--y)*100%/7) / 800% 800% no-repeat;
   filter:drop-shadow(1.65em 0 currentColor);
 }
-.cg-side {background:#080e192e;box-shadow:inset -1px 0 var(--stroke);padding:0 1.35em}
+.cg-side {background:#080e1919;box-shadow:inset -1px 0 var(--stroke);padding:0 1.35em}
 .cg-brand,.cg-user,.cg-top,.cg-card,.cg-find,.cg-tab {display:flex;align-items:center}
 .cg-brand {height:6.6em;gap:.65em;padding:.8em .65em 0;white-space:nowrap;letter-spacing:-.05em}
 .cg-brand img {width:3.5em;height:3.5em}
