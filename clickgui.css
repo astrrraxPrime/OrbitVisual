@@ -1,16 +1,13 @@
 .demo {
   position:relative; isolation:isolate; container-type:inline-size;
   width:min(94vw,1030px); margin:54px auto 0;
+  filter:blur(clamp(2px,.23vw,3.5px));
   pointer-events:none; user-select:none; -webkit-user-select:none;
-  mask-image:linear-gradient(black 55%,#000e 72%,transparent 100%);
 }
-.demo::after {
-  content:""; position:absolute; inset:0; border-radius:2.2cqw;
-  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
-  mask-image:linear-gradient(transparent 25%,black 95%);
-}
+
 /* The 906 × 440 menu uses the mod's original card spacing and icon atlas. */
 .cg {
+  mask-image:linear-gradient(black 55%,#000e 72%,transparent 100%);
   --ink:#f3f6ff; --nav:#bbc5d5; --sub:#9daec5; --tint:#6bf2ad;
   --stroke:#e6eeff18; --tile:#f5f8ff12;
   text-align:left; color:var(--ink); letter-spacing:-.02em;
@@ -19,7 +16,6 @@
   border-radius:2em; overflow:hidden;
   background:linear-gradient(128deg,#2233449e,#101722ae 74%);
   -webkit-backdrop-filter:blur(28px) saturate(135%); backdrop-filter:blur(28px) saturate(135%);
-  box-shadow:inset 0 0 0 1px #e4f9ff42,inset 0 2px 3px #ffffff08;
 }
 [data-theme=light] .cg {background:linear-gradient(120deg,#1b2633dc,#0d131fd5)}
 .cg-i {
